@@ -1,11 +1,16 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { recoverAction, restablecerContrasenaAction } from './actions';
+import {
+  confirmarRecuperacionAction,
+  recoverAction,
+  restablecerContrasenaAction,
+} from './actions';
 
 const auth = vi.hoisted(() => ({
   getUser: vi.fn(),
   resetPasswordForEmail: vi.fn(),
   updateUser: vi.fn(),
+  verifyOtp: vi.fn(),
   signOut: vi.fn(),
 }));
 vi.mock('@/lib/supabase/server', () => ({
@@ -38,6 +43,25 @@ describe('recuperación de contraseña', () => {
       {
         redirectTo: 'https://app.test/auth/callback?type=recovery',
       }
+    );
+  });
+
+  it('verifica el token del correo y abre el formulario', async () => {
+    auth.verifyOtp.mockResolvedValue({ error: null });
+    await expect(confirmarRecuperacionAction('hash')).rejects.toThrow(
+      /^\/recuperar\/nueva-contrasena$/
+    );
+    expect(auth.verifyOtp).toHaveBeenCalledWith({
+      type: 'recovery',
+      token_hash: 'hash',
+    });
+  });
+
+  it('permite pedir otro enlace si el token no es válido', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    auth.verifyOtp.mockResolvedValue({ error: { code: 'otp_expired' } });
+    await expect(confirmarRecuperacionAction('hash')).rejects.toThrow(
+      '/recuperar?error=enlace'
     );
   });
 

@@ -12,8 +12,8 @@ export default async function RecuperarPage({
       <h2 className="font-heading mb-6 text-xl">Recuperar contraseña</h2>
       {error === 'enlace' && (
         <p role="alert" className="text-red mb-4 text-sm">
-          El enlace venció, ya se usó o se abrió en otro navegador. Pedí uno
-          nuevo y abrilo en el navegador donde lo solicitaste.
+          El enlace no es válido, venció o ya se usó. Pedí uno nuevo y usá el
+          del último correo que recibas.
         </p>
       )}
       {estado === 'actualizada' ? (

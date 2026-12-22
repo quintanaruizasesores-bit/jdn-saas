@@ -16,6 +16,7 @@ export async function GET(request: Request) {
       }
       return NextResponse.redirect(`${origin}${next}`);
     }
+    console.error('[auth] No se pudo canjear el código:', error.code);
   }
 
   return NextResponse.redirect(

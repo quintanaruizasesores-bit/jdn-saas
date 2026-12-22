@@ -94,6 +94,21 @@ export async function recoverAction(
   return { success: true };
 }
 
+// El token se canjea recién con este envío: abrir el enlace (o que lo analice un
+// filtro de correo) no lo consume, y no depende del navegador que lo pidió.
+export async function confirmarRecuperacionAction(tokenHash: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({
+    type: 'recovery',
+    token_hash: tokenHash,
+  });
+  if (error) {
+    console.error('[auth] No se pudo verificar la recuperación:', error.code);
+    redirect('/recuperar?error=enlace');
+  }
+  redirect('/recuperar/nueva-contrasena');
+}
+
 export async function restablecerContrasenaAction(
   userId: string,
   _previousState: { error: string },

@@ -12,8 +12,8 @@ export function RecuperarForm() {
   if (state.success) {
     return (
       <p role="status" className="text-green text-sm">
-        Si el email está registrado, te va a llegar un enlace. Abrilo en este
-        mismo navegador.
+        Si el email está registrado, te va a llegar un enlace. Si pediste más de
+        uno, usá el del último correo.
       </p>
     );
   }
