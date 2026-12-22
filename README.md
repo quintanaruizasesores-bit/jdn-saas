@@ -112,13 +112,19 @@ src/
    `NEXT_PUBLIC_SITE_URL=http://localhost:3000`, agregá también
    `http://localhost:3000/auth/callback?type=recovery`.
 3. En **Authentication → Email Templates → Reset Password**, el enlace del correo
-   debe usar `{{ .ConfirmationURL }}` para que Supabase confirme la recuperación.
-   Configurá SMTP propio en Supabase Auth para enviar a usuarios que no sean miembros
-   del proyecto. El correo de recuperación lo envía Supabase Auth.
+   debe ser el siguiente (no uses `{{ .ConfirmationURL }}`: ese enlace solo funciona
+   en el navegador que lo pidió y un filtro de correo puede consumirlo):
+
+   ```html
+   <a href="{{ .SiteURL }}/recuperar/nueva-contrasena?token_hash={{ .TokenHash }}">Restablecer contraseña</a>
+   ```
+
+   Desplegá la app antes de cambiar la plantilla. Configurá SMTP propio en Supabase
+   Auth para enviar a usuarios que no sean miembros del proyecto. El correo de
+   recuperación lo envía Supabase Auth.
 4. Abrí `/login`, elegí **¿Olvidaste tu contraseña?** y pedí un enlace para una
-   cuenta de prueba. Abrilo en el mismo navegador donde lo solicitaste para que
-   Supabase complete PKCE. Guardá la nueva contraseña y verificá que podés iniciar
-   sesión con ella.
+   cuenta de prueba. Abrilo en cualquier navegador, tocá **Continuar**, guardá la
+   nueva contraseña y verificá que podés iniciar sesión con ella.
 
 Referencias de Supabase. [URL de redirección](https://supabase.com/docs/guides/auth/redirect-urls) ·
 [Plantillas de correo](https://supabase.com/docs/guides/auth/auth-email-templates) ·
